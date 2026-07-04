@@ -1,0 +1,22 @@
+@use "../../styles/mixins.scss";
+
+.header__nav {
+  @include mixins.flex-center;
+  justify-content: space-between;
+  color: #fff;
+  padding: 20px 30px;
+  background-color: #0A130F;
+}
+.header__logo {
+  font-size: 1.14rem;
+  font-weight: 600;
+}
+.header__list {
+  @include mixins.flex-center;
+  flex-direction: row;
+  color: #fff;
+  column-gap: 15px;
+}
+.header__link:hover {
+  color: var(--accent);
+}

@@ -1,0 +1,79 @@
+@use '../../../styles/mixins.scss';
+
+// Oculta el input real de la vista, pero lo mantiene accesible para lectores de pantalla
+@mixin visually-hidden {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+// Crea la animación de la línea inferior para nuestro diseño de opciones
+@mixin interactive-underline($active-color: var(--accent), $inactive-color: #888) {
+  position: relative;
+  padding-bottom: 4px;
+  color: $inactive-color;
+  transition: color 0.2s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: $active-color;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease;
+  }
+}
+
+
+
+
+.toggle {
+  @include mixins.flex-column(8px);
+  border: none;
+  padding: 0;
+  margin: 0;
+
+  &__title {
+    font-size: 0.9rem;
+    //color: var(--text);
+  }
+
+  &__options {
+    display: flex;
+    gap: 16px;
+  }
+
+  &__label {
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+
+    &:hover .toggle__text {
+      color: #444;
+    }
+  }
+
+  &__input {
+    @include visually-hidden;
+
+    /* Modificador de estado mediante pseudo-clase nativa (:checked) */
+    &:checked + .toggle__text {
+      color: var(--accent);
+      font-weight: 600;
+      
+      /* Expande la línea del mixin interactive-underline */
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  &__text {
+    @include interactive-underline;
+  }
+}

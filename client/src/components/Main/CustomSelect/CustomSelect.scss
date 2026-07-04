@@ -1,0 +1,73 @@
+.custom-select {
+  position: relative;
+  width: 100%;
+  font-family: inherit;
+  
+  /* El botón que simula el select */
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #333;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+
+    
+    /* Estado modificado cuando está abierto */
+    &--open {
+      box-shadow: 0 0 0 2px rgba(29, 185, 84, 0.2);
+      
+      .custom-select__icon {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  &__icon {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s ease;
+  }
+
+  /* El contenedor desplegable */
+  &__list {
+    position: absolute;
+    top: calc(100% + 4px); /* Aparece justo debajo con un pequeño espacio */
+    left: 0;
+    width: 100%;
+    margin: 0;
+    padding: 4px 0;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    list-style: none;
+    z-index: 10; /* Para que aparezca por encima de otros elementos */
+  }
+
+  /* Cada una de las opciones */
+  &__option {
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    /* ¡AQUÍ ESTÁ EL VERDE EN EL HOVER! */
+    &:hover {
+      background-color: var(--accent); 
+      color: #ffffff;
+    }
+    
+    /* Estado para saber cuál está seleccionado actualmente */
+    &--selected {
+      background-color: rgba(29, 185, 84, 0.1);
+      color: var(--accent);
+      font-weight: 600;
+    }
+  }
+}

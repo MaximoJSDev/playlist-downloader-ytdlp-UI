@@ -1,0 +1,15 @@
+@use "./reset";
+@use "./mixins";
+@use "./typography";
+@use "./variables";
+
+
+body {
+  background-color: var(--background);
+  color: var(--text);
+}
+
+main {
+  padding-top: 3rem;
+  padding-bottom: 2rem;
+}

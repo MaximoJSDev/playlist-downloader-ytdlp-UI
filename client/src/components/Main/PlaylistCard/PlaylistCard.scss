@@ -1,0 +1,45 @@
+.playlist {
+  position: relative;
+  padding-block: 14px 18px;
+  display: flex;
+  column-gap: 20px;
+  font-size: 18px;
+  z-index: 2;
+}
+.playlist img {
+  border-radius: 15px;
+}
+.playlist__cover{
+ object-fit: cover;
+}
+.playlist__cover--difuminado {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+   filter: blur(45px); 
+}
+.playlist__content {
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.playlist__title {
+  font-size: 24px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+
+.playlist__cover--design {
+  top: auto;
+  left: auto;
+  right: 25%;
+  bottom: -15%;
+  filter: invert(0) blur(45px);
+  opacity: .13;
+  height: 400px;
+  width: 400px;
+  border-radius: 100%;
+}

@@ -1,0 +1,150 @@
+/* SearchBar.scss */
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.tile-gradient {
+    margin-bottom: 15px;
+}
+.tile-gradient path {
+    // fill: url(#paint0_linear_17_4);
+    fill-opacity: 0;
+    stroke-width: 1;      /* Grosor del borde */
+    stroke: #00ff5c;
+    stroke-dasharray: 220;
+    stroke-dashoffset: 220;
+
+    animation: bordar 2.6s cubic-bezier(.96,.38,.63,.98) forwards;
+}
+
+@keyframes bordar {
+    0% {
+      transform: scale(1.1);
+    }
+    84% {
+      fill-opacity: 0;
+      transform: scale(1.02);
+    }
+
+    100% {
+      stroke-dashoffset: 0;
+      fill-opacity: 1;
+      stroke: transparent;
+      transform: scale(1);
+    }
+}
+
+/* Contenedor principal */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 6px 8px 6px 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  //max-width: 400px;
+  width: 100%;
+  border: 2px solid transparent;
+  transition: border-color 0.2s ease;
+  cursor: text;
+}
+.search-bar__container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Estado cuando el usuario hace clic en el input interno */
+.search-bar:focus-within {
+  border-color: var(--accent);
+}
+
+/* Input real */
+.search-bar__input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  color: #333;
+  outline: none;
+}
+
+.search-bar__input::placeholder {
+  color: #a0a0a0;
+}
+
+/* Botón circular */
+.search-bar__button {
+  @include flex-center;
+  width: 44px;
+  height: 44px;
+  margin-left: 10px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.search-bar__button:hover {
+  background-color: #0f724f;
+}
+
+.search-bar__button:active {
+  transform: scale(0.92);
+}
+
+/* Ícono SVG */
+.search-bar__icon {
+  width: 20px;
+  height: 20px;
+}
+
+.text-gradient {
+  font-size: 32px;
+  font-weight: 600;
+  padding-bottom: 15px;
+  background-image: linear-gradient(91deg, #ffffff 10%,  #00ff5c 55%);
+  background-clip: text;
+  color: transparent;
+  animation:neonBoot 1.2s ease-in forwards;
+}
+@keyframes neonBoot{
+
+    0%{
+        opacity:0;
+        filter:
+            blur(12px)
+            brightness(3);
+    }
+
+    35%{
+        opacity:.5;
+        filter:
+            blur(6px)
+            brightness(4);
+    }
+
+    55%{
+        opacity:.9;
+        filter:
+            blur(2px)
+            brightness(2);
+    }
+
+    100%{
+        opacity:1;
+        filter:none;
+    }
+
+}
+
+
+.playlist-form__error {
+  color: #ff4242;
+  font-weight: 600;
+  padding-top: 5px;
+}
